@@ -5,7 +5,7 @@ The project covers the complete pipeline: **data engineering → feature enginee
 
 ---
 
-## 🚀 Project Objective
+Project Objective
 Build a complete quantitative trading system demonstrating:
 - Data acquisition and cleaning
 - Feature engineering (EMA + options-based features)
@@ -17,18 +17,18 @@ Build a complete quantitative trading system demonstrating:
 
 ---
 
-## 📂 Dataset Used (5-Min Candles)
+Dataset Used (5-Min Candles)
 
-### 1) NIFTY Spot Data
+ 1) NIFTY Spot Data
 Fields:
 - timestamp, open, high, low, close, volume
 
-### 2) NIFTY Futures Data (Continuous Current Month)
+ 2) NIFTY Futures Data (Continuous Current Month)
 Fields:
 - timestamp, open, high, low, close, volume, open_interest  
 Includes monthly expiry rollover handling.
 
-### 3) NIFTY Options Chain (ATM ±2, CE & PE)
+ 3) NIFTY Options Chain (ATM ±2, CE & PE)
 Fields:
 - timestamp, strike, type (CE/PE), ltp, iv, volume, open_interest  
 ATM strike dynamically calculated:
@@ -39,7 +39,7 @@ ATM = round(spot_close / 50) * 50
 
 ---
 
-## 🏗️ Repository Structure
+Repository Structure
 ```
 Quant-Trading-System-NIFTY/
 │
@@ -92,7 +92,7 @@ Quant-Trading-System-NIFTY/
 
 ---
 
-## ⚙️ Installation
+Installation
 Clone the repository:
 ```bash
 git clone https://github.com/<your-username>/Quant-Trading-System-NIFTY.git
@@ -106,7 +106,7 @@ pip install -r requirements.txt
 
 ---
 
-## ▶️ How to Run
+How to Run
 Run notebooks in order:
 
 1. **01_data_acquisition.ipynb**  
@@ -119,8 +119,8 @@ Run notebooks in order:
 
 ---
 
-## 📊 Strategy Used (Baseline)
-### EMA(5/15) Crossover with Regime Filter
+ Strategy Used (Baseline)
+ EMA(5/15) Crossover with Regime Filter
 
 **LONG Entry**
 - EMA(5) crosses above EMA(15)
@@ -139,7 +139,7 @@ Run notebooks in order:
 
 ---
 
-## 🧠 Regime Detection (HMM)
+ Regime Detection (HMM)
 Model: **Gaussian Hidden Markov Model (3 states)**  
 Regimes:
 - +1 → Uptrend  
@@ -156,7 +156,7 @@ Input Features:
 
 ---
 
-## 🤖 Machine Learning Enhancement
+ Machine Learning Enhancement
 Binary classifier to predict if a trade signal is profitable:
 - **Model A:** XGBoost (time-series validation)
 - **Model B:** LSTM (planned / optional)
@@ -166,25 +166,25 @@ ML Filter Rule:
 
 ---
 
-## 📈 Results Summary
+ Results Summary
 
-### Baseline EMA + Regime Filter
+ Baseline EMA + Regime Filter
 | Split | Return (%) | Sharpe | Max DD (%) | Profit Factor |
 |------|------------|--------|------------|--------------|
 | Train (70%) | -2.35 | -0.69 | -3.96 | 0.954 |
 | Test (30%)  | -0.63 | -0.471 | -1.38 | 0.967 |
 
-### XGBoost Filtered Strategy
+ XGBoost Filtered Strategy
 | Split | Return (%) | Trades |
 |------|------------|--------|
 | Train | 0.00 | 0 |
 | Test  | 0.00 | 0 |
 
-📌 Note: ML filter resulted in 0 trades in this run → threshold tuning and improved labeling are recommended.
+Note: ML filter resulted in 0 trades in this run → threshold tuning and improved labeling are recommended.
 
 ---
 
-## ✅ Key Learnings
+ Key Learnings
 - Built a complete quant pipeline using multi-instrument NIFTY data.
 - Options-based features help in identifying volatility and sentiment.
 - Regime filtering reduces trades during sideways/noise conditions.
@@ -192,7 +192,7 @@ ML Filter Rule:
 
 ---
 
-## 🔮 Future Improvements
+ Future Improvements
 - Add transaction costs and slippage
 - ATR-based stop-loss and position sizing
 - Improve trade-level labeling for ML models
@@ -201,6 +201,6 @@ ML Filter Rule:
 
 ---
 
-## 📌 Author
+ Author
 **Mohan Yaduvanshi**  
 Project: Quantitative Trading System – NIFTY (5-Min)
